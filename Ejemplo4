@@ -1,0 +1,23 @@
+/* Ejemplo 4: join(), un hilo espera a que otro termine. */
+public class ThreadEjemplo4 implements Runnable {
+public void run() {
+for (int i = 0; i < 5; i++)
+System.out.println(i + " " + Thread.currentThread().getName());
+System.out.println("Termina thread " + Thread.currentThread().getName());
+}
+public static void main(String[] args) {
+try {
+ThreadEjemplo4 ejemplo = new ThreadEjemplo4();
+Thread thread = new Thread(ejemplo, "Pepe");
+ThreadEjemplo4 ejemplo1 = new ThreadEjemplo4();
+Thread thread1 = new Thread(ejemplo1, "Juan");
+thread.start();
+thread.join();
+thread1.start();
+thread1.join();
+System.out.println("Termina thread main");
+} catch (Exception e) {
+System.out.println(e.toString());
+}
+}
+}
