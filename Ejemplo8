@@ -1,0 +1,29 @@
+/* Ejemplo 8: wait() y notify() dentro de bloques synchronized. */
+public class ThreadA {
+
+    public static void main(String[] args) {
+        ThreadB b = new ThreadB();
+        b.start();
+
+        synchronized (b) {
+            try {
+                System.out.println("Esperando a que B se complete...");
+                b.wait();
+            } catch (InterruptedException ex) {
+            }
+            System.out.println("Total: " + b.total);
+        }
+    }
+}
+
+class ThreadB extends Thread {
+    long total;
+
+    public void run() {
+        synchronized (this) {
+            for (long i = 0; i < 1000000000; i++)
+                total += i;
+            notify();
+        }
+    }
+}
