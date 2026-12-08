@@ -1,4 +1,4 @@
-/* Ejemplo 1: hilos extendiendo la clase Thread.
+
 La clase Thread está en el paquete java.lang, por eso no se necesita import.
 */
 public class ThreadEjemplo extends Thread {
