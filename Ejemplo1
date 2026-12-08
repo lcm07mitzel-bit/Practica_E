@@ -1,0 +1,21 @@
+/* Ejemplo 1: hilos extendiendo la clase Thread.
+La clase Thread está en el paquete java.lang, por eso no se necesita import.
+*/
+public class ThreadEjemplo extends Thread {
+// El constructor recibe el nombre que identifica al hilo
+public ThreadEjemplo(String str) {
+super(str);
+}
+// run() contiene el bloque de ejecución del hilo
+public void run() {
+for (int i = 0; i < 10; i++)
+System.out.println(i + " " + getName());
+System.out.println("Termina thread " + getName());
+}
+// main crea dos hilos y los inicia con start()
+public static void main(String[] args) {
+new ThreadEjemplo("Pepe").start();
+new ThreadEjemplo("Juan").start();
+System.out.println("Termina thread main");
+}
+}
